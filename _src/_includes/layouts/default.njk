@@ -40,32 +40,36 @@
   <body class="bg-pri-100 text-pri-700 font-comic italic dark:(bg-pri-900) !block" style="display: none;" data-instant-intensity="mousedown">
     <div class="bg-grid fixed inset-0 opacity-20" aria-hidden="true"></div>
     <div class="min-h-screen flex-(& col) relative">
-      <header class="py-4 border-(b dashed acc-500/30) bg-white/50 text-sm flex-(& none) justify-center gap-2 relative z-20 lg:(py-12 border-(b-0 r) w-16 fixed inset-y-0 left-0) dark:(bg-transparent)">
+      <header class="border-(b dashed acc-500/30) bg-white/50 text-sm flex-(& none) justify-center gap-2 relative z-20 lg:(border-(b-0 r) w-16 fixed inset-y-0 left-0) dark:(bg-transparent)">
         <nav class="w-full h-full" aria-label="Main sections">
-          <ul class="flex-(& row) items-center justify-center gap-2 lg:(h-full flex-col)">
+          <ul class="flex-(& row) items-center gap-2 lg:(h-full flex-col)">
             {#- home #}
-            <li class="w-full flex items-center justify-start lg:(justify-center)">
-              <a href="{{ '/' | url }}" class="group ml-4 w-12 h-12 text-lg flex relative items-center justify-center motion-safe:(transition) hover:(opacity-50) lg:(ml-0)">
+            <li class="w-full h-auto self-start place-self-start justify-self-start">
+              <a href="{{ '/' | url }}" class="group border-(r dashed acc-500/30) w-16 aspect-square text-lg flex relative items-center justify-center transition hover:(bg-acc-500/30) lg:(ml-0 border-(r-0 b) w-full)">
                 {%- include '_inc.logo.njk' -%}
               </a>
             </li>
-            {%- for item in collections.all | eleventyNavigation %}
-              <li class="flex items-center">
-                <a href="{{ item.url | url }}" x-tooltip="'{{ item.key }}'" data-tippy-placement="bottom" class="group w-12 h-12 text-2xl flex items-center justify-center relative motion-safe:(transition) hover:(opacity-50)">
-                  <iconify-icon icon="{{ item.ico }}" class="iconify" noobserver></iconify-icon>
-                  {%- if item.url == page.url or item.url in page.url %}<b class="h-1 bg-acc-500 absolute bottom-0 inset-x-0 lg:(w-1 h-auto inset-x-auto inset-y-0 -right-2)" aria-hidden="true"></b>{%- endif %}
-                </a>
-              </li>
-            {%- endfor %}
+            <li class="pr-4 grow flex lg:pr-0">
+              <ul class="flex-(& row) justify-center gap-2 lg:flex-col">
+                {%- for item in collections.all | eleventyNavigation %}
+                  <li class="flex items-center">
+                    <a href="{{ item.url | url }}" x-tooltip="'{{ item.key }}'" data-tippy-placement="bottom" class="group w-14 aspect-square text-2xl flex items-center justify-center relative opacity-50 transition hover:(opacity-100)">
+                      <iconify-icon icon="{{ item.ico }}" class="iconify" noobserver></iconify-icon>
+                      {%- if item.url == page.url or item.url in page.url %}<b class="h-1 bg-acc-500 absolute top-full inset-x-0 lg:(w-1 h-auto inset-x-auto inset-y-0 left-full)" aria-hidden="true"></b>{%- endif %}
+                    </a>
+                  </li>
+                {%- endfor %}
+              </ul>
+            </li>
             {#- color mode #}
+            {#-
             <li class="w-full flex items-center justify-end lg:(mt-auto justify-center)">
-              {#-
-              <button class="color-mode mr-4 w-12 h-12 text-2xl flex relative items-center justify-center motion-safe:(transition) hover:(opacity-50) lg:(mr-0)">
+              <button class="color-mode mr-4 w-12 h-12 text-2xl flex relative items-center justify-center transition hover:(opacity-50) lg:(mr-0)">
                 <span class="block dark:(hidden)"><iconify-icon icon="mdi:brightness-5" class="iconify" noobserver></iconify-icon> <span class="sr-only">Switch to dark mode</span></span>
                 <span class="hidden dark:(block)"><iconify-icon icon="mdi:brightness-4" class="iconify" noobserver></iconify-icon> <span class="sr-only">Switch to light mode</span></span>
               </button>
-              -#}
             </li>
+            -#}
           </ul>
         </nav>
       </header>
@@ -97,13 +101,15 @@
           {{ content | safe }}
         </section>
       </main>
-      <footer class="mt-auto py-6 border-(t dashed acc-500/30) bg-white/50 text-sm not-italic uppercase flex-(& none) items-center justify-center gap-2 relative z-20 lg:(py-12 border-(t-0 l) w-16 [writing-mode:vertical-rl] justify-end fixed inset-y-0 right-0) dark:(bg-transparent)">
-        <span class="text-pri-500">Collected by</span>
-        <span class="inline-flex gap-4 font-bold">
-          <a href="https://{{ site.meta.author_url }}">{{ site.meta.author }}</a>
-          <span aria-hidden="true" class="text-pri-500">/</span>
-          <span>1992</span> - <span x-text="new Date().getFullYear()"></span>
-        </span>
+      <footer class="mt-auto py-4 border-(t dashed acc-500/30) bg-white/50 text-sm not-italic uppercase flex-(& none) justify-center gap-2 relative z-20 lg:(border-(t-0 l) w-16 [writing-mode:vertical-rl] justify-end fixed inset-y-0 right-0) dark:(bg-transparent)">
+        <p class="flex items-center gap-4 lg:(border-(t dashed acc-500/30) pt-4)">
+          <span class="text-pri-500">Collected by</span>
+          <span class="inline-flex gap-4 font-bold">
+            <a href="https://{{ site.meta.author_url }}">{{ site.meta.author }}</a>
+            <span aria-hidden="true" class="text-pri-500">/</span>
+            <span>1992</span> - <span x-text="new Date().getFullYear()"></span>
+          </span>
+        </p>
       </footer>
     </div>
 
