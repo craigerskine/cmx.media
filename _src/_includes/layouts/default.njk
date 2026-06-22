@@ -94,6 +94,8 @@
               {%- endif %}
               {%- if page.filePathStem === '/comics' %}
                 {%- include '_inc.search.njk' -%}
+              {%- else %}
+                <a href="../" class="btn btn-circle btn-ghost" aria-label="Back"><iconify-icon icon="mdi:arrow-u-left-top" class="iconify text-2xl" noobserver></iconify-icon></a>
               {%- endif %}
             {%- endif %}
           </div>
